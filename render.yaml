@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sports-quiz-agent
+    env: python
+    buildCommand: "cd sports-quiz-agent && pip install -r requirements.txt"
+    startCommand: "cd sports-quiz-agent && streamlit run app.py --server.port $PORT --server.address 0.0.0.0"
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
